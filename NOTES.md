@@ -1,9 +1,10 @@
-What broke: Experience range parsing selected the wrong number; city normalization and duplicate detection were case-sensitive.
-Changes: Corrected minimum experience calculation, normalized city aliases, and made deduplication case-insensitive.
-Backend: Added search() with city, role, fresher-only filtering, and newest-first sorting.
-API: Added Flask GET /jobs endpoint with city and q query parameters.
-Tests: Preserved the original tests and added search and API coverage.
-Dependencies: Added Flask and pytest to requirements.txt.
-Discarded: No original functionality or assignment tests were removed.
-AI disclosure: Used ChatGPT for debugging, implementation guidance, test design, and documentation; reviewed and ran the changes locally.
-AI prompt themes: Debug failing tests; implement search and the Flask API; review test coverage and documentation (summarized, not verbatim).
+# Implementation Notes
+
+- **Issues found:** Experience ranges selected the wrong number, city aliases were case-sensitive, and duplicate detection missed case variations.
+- **Fixes:** Corrected minimum experience parsing, made city normalization case-insensitive, and improved duplicate detection.
+- **Search:** Added `search()` with city and role filtering, fresher-only results by default, and newest-first sorting.
+- **API:** Added Flask `GET /jobs` with optional `city` and `q` query parameters.
+- **Testing:** Kept the original tests unchanged and added tests for search and API behavior. All 13 tests pass.
+- **Scope:** Preserved the original job data and existing functionality.
+- **Limitations:** Pagination and authentication were not implemented because they were outside the requested scope.
+- **AI usage:** Used ChatGPT for debugging and implementation guidance; reviewed and tested the changes locally.
